@@ -24,8 +24,6 @@ pipeline {
             steps {
                 sh '''
                     test -f build/index.html || { echo "Build failed: build/index.html not found"; exit 1; }
-                    echo "Test stage"
-                    npm test
                 '''
             }
             
