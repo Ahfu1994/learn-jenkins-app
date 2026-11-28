@@ -52,7 +52,7 @@ pipeline {
             }
             steps {
                 sh '''
-                
+
                    npm install serve
                    node_modules/.bin/serve -s build
                    npx playwright test --reporter=junit --output=test-results
@@ -64,7 +64,7 @@ pipeline {
 
     post {
         always {
-            junit 'test-results/junit.xml'
+            junit 'jest-results/junit.xml'
         }
     }
 }
