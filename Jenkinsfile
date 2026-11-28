@@ -52,8 +52,8 @@ pipeline {
             }
             steps {
                 sh '''
-                   npm install -g serve
-                   serve -s build
+                   npm install serve
+                   node_modules/serve -s build
                    npx playwright test --reporter=junit --output=test-results
                 '''
             }
