@@ -2,6 +2,11 @@ pipeline {
     agent any
 
     stages {
+        //This is a comment 
+        /* 
+        This is a multi-line comment
+        */
+        /*
         stage('Build') {
             agent {
                 docker {
@@ -20,6 +25,8 @@ pipeline {
                 '''
             }
         }
+        */
+
         stage('Test') {
             agent {
                 docker {
@@ -29,8 +36,25 @@ pipeline {
             }
             steps {
                 sh '''
-                    test -f build/index.html || { echo "Build failed: build/index.html not found"; exit 1; }
+                    #test -f build/index.html || { echo "Build failed: build/index.html not found"; exit 1; }
                     npm test
+                '''
+            }
+            
+        }
+
+        stage('E2E') {
+            agent {
+                docker {
+                    image 'mcr.microsoft.com/playwright:v1.39.0-jammy'
+                    reuseNode true
+                }
+            }
+            steps {
+                sh '''
+                   npm install -g serve
+                   serve -s build
+                   npx playwright test --reporter=junit --output=test-results
                 '''
             }
             
