@@ -22,7 +22,7 @@ pipeline {
         }
         stage('Test') {
             agent any
-            step {
+            steps {
                 sh '''
                     echo "Test stage"
                     npm test
