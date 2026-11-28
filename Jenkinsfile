@@ -2,11 +2,8 @@ pipeline {
     agent any
 
     stages {
-        //This is a comment 
-        /* 
-        This is a multi-line comment
-        */
         /*
+
         stage('Build') {
             agent {
                 docker {
@@ -19,7 +16,7 @@ pipeline {
                     ls -la
                     node --version
                     npm --version
-                    npm ci 
+                    npm ci
                     npm run build
                     ls -la
                 '''
@@ -34,13 +31,13 @@ pipeline {
                     reuseNode true
                 }
             }
+
             steps {
                 sh '''
-                    #test -f build/index.html || { echo "Build failed: build/index.html not found"; exit 1; }
+                    #test -f build/index.html
                     npm test
                 '''
             }
-            
         }
 
         stage('E2E') {
@@ -50,15 +47,15 @@ pipeline {
                     reuseNode true
                 }
             }
+
             steps {
                 sh '''
-
-                   npm install serve
-                   node_modules/.bin/serve -s build
-                   npx playwright test
+                    npm install serve
+                    node_modules/.bin/serve -s build &
+                    sleep 10
+                    npx playwright test
                 '''
             }
-            
         }
     }
 
