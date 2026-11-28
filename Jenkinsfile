@@ -21,10 +21,14 @@ pipeline {
             }
         }
         stage('Test') {
-            sh '''
-            echo "Test stage"
-            npm test
-            '''
+            agent any
+            step {
+                sh '''
+                    echo "Test stage"
+                    npm test
+                '''
+            }
+            
         }
     }
 }
