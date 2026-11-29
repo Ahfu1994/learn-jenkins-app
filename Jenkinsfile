@@ -2,6 +2,7 @@ pipeline {
     agent any
 
     stages {
+
         stage('Build') {
             agent {
                 docker {
@@ -22,8 +23,8 @@ pipeline {
         }
 
         stage('Tests') {
-            parallel{
-                stage('Unit test') {
+            parallel {
+                stage('Unit tests') {
                     agent {
                         docker {
                             image 'node:18-alpine'
@@ -37,8 +38,13 @@ pipeline {
                             npm test
                         '''
                     }
+                    post {
+                        always {
+                            junit 'jest-results/junit.xml'
+                        }
+                    }
                 }
-              
+
                 stage('E2E') {
                     agent {
                         docker {
@@ -48,16 +54,26 @@ pipeline {
                     }
 
                     steps {
-                        sh '''
+                       sh '''
                             npm install serve
-                            node_modules/.bin/serve -s build
+                            node_modules/.bin/serve -s build > serve.log 2>&1 &
+                            SERVER_PID=$!
+                            sleep 5
                             npx playwright test --reporter=html
+                            EXIT_CODE=$?
+                            kill $SERVER_PID 2>/dev/null || true
+                            exit $EXIT_CODE
                         '''
+                    }
+
+                    post {
+                        always {
+                            publishHTML([allowMissing: false, alwaysLinkToLastBuild: false, keepAll: false, reportDir: 'playwright-report', reportFiles: 'index.html', reportName: 'Playwright HTML Report', reportTitles: '', useWrapperFileDirectly: true])
+                        }
                     }
                 }
             }
         }
-
 
         stage('Deploy') {
             agent {
@@ -68,17 +84,10 @@ pipeline {
             }
             steps {
                 sh '''
-                  npm install netlify-cli
-                  node_modules/.bin/netlify --version
+                    npm install netlify-cli
+                    node_modules/.bin/netlify --version
                 '''
             }
-        }
-    }
-
-    post {
-        always {
-            junit 'jest-results/junit.xml'
-
         }
     }
 }
