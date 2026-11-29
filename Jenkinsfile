@@ -1,7 +1,7 @@
 pipeline {
     agent any
 
-    enviroment {
+    environment {
         NETLIFY_SITE_ID = 'ffdbc0ac-4526-4ac5-8c2a-f28a377f545d'
     }
 
