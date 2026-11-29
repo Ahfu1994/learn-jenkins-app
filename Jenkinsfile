@@ -4,7 +4,8 @@ pipeline {
     environment {
         NETLIFY_SITE_ID = 'ffdbc0ac-4526-4ac5-8c2a-f28a377f545d'
         NETLIFY_AUTH_TOKEN = credentials('netlify-token')
- }
+        REACT_APP_VERSION = '1.2.3'
+    }
 
     stages {
 
@@ -119,6 +120,7 @@ pipeline {
             }
         }
 
+        /*
         stage('Approval for production') {
             steps {
                 timeout(time: 1, unit: 'HOURS') {
@@ -126,6 +128,7 @@ pipeline {
                 }
             }
         }
+        */
 
         stage('Deploy production') {
             agent {
