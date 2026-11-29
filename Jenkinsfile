@@ -1,9 +1,13 @@
 pipeline {
     agent any
 
+    enviroment {
+        NETLIFY_SITE_ID = 'ffdbc0ac-4526-4ac5-8c2a-f28a377f545d'
+    }
+
     stages {
 
-        /*
+        
         stage('Build') {
             agent {
                 docker {
@@ -22,7 +26,7 @@ pipeline {
                 '''
             }
         }
-        */
+        
 
         stage('Tests') {
             parallel {
@@ -88,6 +92,7 @@ pipeline {
                 sh '''
                     npm install netlify-cli@20.1.1
                     node_modules/.bin/netlify --version
+                    echo "Deploying to production. Site ID: $NETLIFY_SITE_ID"
                 '''
             }
         }
